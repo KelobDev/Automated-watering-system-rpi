@@ -1,0 +1,27 @@
+[Unit]
+Description=Automated Plant Watering System (Raspberry Pi HAT)
+After=multi-user.target network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=darthbolo
+Group=darthbolo
+WorkingDirectory=/home/darthbolo/Automated-watering-system-rpi/firmware
+ExecStart=/usr/bin/python3 -u /home/darthbolo/Automated-watering-system-rpi/firmware/ogrodnik.py
+
+# Automatic restart on transient I2C or power drop errors
+Restart=always
+RestartSec=5
+
+# Stream unbuffered Python logs directly to systemd journal
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+# Graceful shutdown (triggers KeyboardInterrupt / finally cleanup block in Python)
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
