@@ -32,7 +32,7 @@ The custom HAT bridges the Raspberry Pi 40-pin GPIO header with analog sensing c
   - `5V DC` submersible water pump driven via an isolated relay module (`GPIO 17`).
   - `0.91"` OLED display (`SSD1306`, `128x32`, `I2C`).
 
-![Custom HAT Schematic & 3D Render](docs/hat-3d-render.png)
+![Custom HAT Schematic](docs/schematic.png)
 
 ---
 
