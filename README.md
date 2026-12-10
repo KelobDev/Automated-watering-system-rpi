@@ -39,10 +39,10 @@ The custom HAT bridges the Raspberry Pi 40-pin GPIO header with analog sensing c
 ## Software Stack & Firmware Logic
 - **Language:** Python 3
 - **Libraries:** `adafruit-circuitpython-ads1x15`, `adafruit-circuitpython-ssd1306`, `adafruit-circuitpython-dht`, `adafruit-blinka` (`board`, `busio`, `digitalio`)
-- **Deployment:** Configured to run continuously as a background `systemd` service on Raspberry Pi OS.
+- **Deployment:** Configured to run continuously as a background `systemd` service (`src/irrigation.service`) on Raspberry Pi OS.
 
 ### Signal Processing & Fault Tolerance
-- **Trimmed Mean Filtering (`GetStableData`):** Powers the probe for `100 ms` to stabilize the RC filter, captures `10` consecutive ADC samples at `50 ms` intervals, discards the `2` lowest and `2` highest outliers, and averages the remaining `6` samples.
+- **Trimmed Mean Filtering (`get_stable_data`):** Powers the probe for `100 ms` to stabilize the RC filter, captures `10` consecutive ADC samples at `50 ms` intervals, discards the `2` lowest and `2` highest outliers, and averages the remaining `6` samples.
 - **Sensor Fault Resilience:** Wrapped `DHT11` reads in exception handling (`try-except`) so transient single-wire communication drops retain the last valid temperature reading without interrupting soil monitoring.
 
 ---
@@ -58,9 +58,9 @@ The system was validated during a continuous **71.5-hour real-world test** (`4,2
 
 ## Repository Structure
 
-    ├── firmware/       # Python control scripts (ogrodnik.py) and systemd service config
-    ├── hardware/       # KiCad schematic, PCB layout files, BOM, and Gerbers
-    └── docs/           # Project photos, 3D PCB renders, and field test charts
+    ├── src/            # Python controller (irrigationController.py), dependencies, and systemd service
+    ├── hardware/       # KiCad schematic and PCB design files
+    └── docs/           # Schematics, project photos, and field test charts
 
 ---
 
@@ -78,7 +78,7 @@ The system was validated during a continuous **71.5-hour real-world test** (`4,2
     cd Automated-watering-system-rpi
 
     # Install required Python dependencies
-    pip install adafruit-circuitpython-ads1x15 adafruit-circuitpython-ssd1306 adafruit-circuitpython-dht adafruit-blinka
+    pip install -r src/requirements.txt
 
     # Run the controller script
-    python3 firmware/ogrodnik.py
+    python3 src/irrigationController.py
