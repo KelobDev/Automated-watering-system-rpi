@@ -5,10 +5,10 @@ Wants=network.target
 
 [Service]
 Type=simple
-User=darthbolo
-Group=darthbolo
-WorkingDirectory=/home/darthbolo/Automated-watering-system-rpi/firmware
-ExecStart=/usr/bin/python3 -u /home/darthbolo/Automated-watering-system-rpi/firmware/ogrodnik.py
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/Automated-watering-system-rpi/src
+ExecStart=/usr/bin/python3 -u /home/pi/Automated-watering-system-rpi/src/irrigationController.py
 
 # Automatic restart on transient I2C or power drop errors
 Restart=always
